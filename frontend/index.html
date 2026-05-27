@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InfluenceFi — On-Chain AI Brand Deal Platform</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Decentralized marketplace where brands hire influencers with AI-powered consensus contracts on GenLayer. Automatic compliance check and escrow settlement.">
+  <meta name="keywords" content="GenLayer, Smart Contract, Influencer, Web3, AI, Escrow, Blockchain, Brand Deal">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="glass glass-glow">
+      <div class="logo">
+        <svg class="logo-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+        <span>Influence<span class="gradient-text">Fi</span></span>
+      </div>
+      
+      <!-- Account Simulator / Wallet Connection -->
+      <div style="display: flex; gap: 1rem; align-items: center;">
+        <div class="acc-switcher">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <select id="walletSelect">
+            <option value="brand">Brand Wallet (0xBrand...a981)</option>
+            <option value="influencer">Influencer Wallet (0xKOL...e23c)</option>
+            <option value="other_kol">Other Influencer (0xOther...6b70)</option>
+          </select>
+        </div>
+        <button class="wallet-btn" id="connectWalletBtn">
+          <span id="walletStatusText">Connected</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Stats and Reputation Panel -->
+    <div class="stats-container">
+      <div class="glass stat-card">
+        <div class="stat-label">Active Campaigns</div>
+        <div class="stat-val" id="statActive">0</div>
+      </div>
+      <div class="glass stat-card">
+        <div class="stat-label">Total Escrow Volume</div>
+        <div class="stat-val" id="statVolume">$0.00</div>
+      </div>
+      <div class="glass stat-card">
+        <div class="stat-label">Your Brand Reputation</div>
+        <div class="stat-val" id="brandReputation">100.0%</div>
+      </div>
+      <div class="glass stat-card">
+        <div class="stat-label">Your Influencer Reputation</div>
+        <div class="stat-val" id="influencerReputation">100.0%</div>
+      </div>
+    </div>
+
+    <!-- Main Navigation Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" id="tabBrand" onclick="switchTab('brand')">
+        Brand Dashboard
+      </button>
+      <button class="tab-btn" id="tabInfluencer" onclick="switchTab('influencer')">
+        Influencer Dashboard
+      </button>
+    </div>
+
+    <!-- Dashboards Container -->
+    <div class="dashboard-grid">
+      
+      <!-- Brand Dashboard Panel (Visible when tab is 'brand') -->
+      <div class="glass deal-card" id="brandFormPanel">
+        <h2 class="panel-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="9" y1="9" x2="15" y2="9"></line>
+            <line x1="9" y1="13" x2="15" y2="13"></line>
+            <line x1="9" y1="17" x2="15" y2="17"></line>
+          </svg>
+          Create Campaign Brief
+        </h2>
+        
+        <form id="createDealForm">
+          <div class="form-group">
+            <label for="influencerAddr">Influencer Address (KOL)</label>
+            <input type="text" id="influencerAddr" class="form-control" placeholder="0xKOL...e23c" value="0xKOL000000000000000000000000000000000e23c" required>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="escrowAmount">Campaign Budget (USDC)</label>
+              <input type="number" id="escrowAmount" class="form-control" placeholder="Budget in $" value="250" required>
+            </div>
+            <div class="form-group">
+              <label for="campaignDeadline">Deadline (Days)</label>
+              <input type="number" id="campaignDeadline" class="form-control" value="7" required>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="briefProductName">Product / Brand Name</label>
+            <input type="text" id="briefProductName" class="form-control" value="NovaCoffee" required>
+          </div>
+
+          <div class="form-group">
+            <label for="briefHashtags">Required Hashtags (comma separated)</label>
+            <input type="text" id="briefHashtags" class="form-control" value="#NovaCoffeeMornings" required>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="briefTone">Required Tone</label>
+              <select id="briefTone" class="form-control">
+                <option value="positive">Positive</option>
+                <option value="neutral">Neutral</option>
+                <option value="playful">Playful / Humorous</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="briefMinLength">Min Text Length (Chars)</label>
+              <input type="number" id="briefMinLength" class="form-control" value="60" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="briefRetention">Retention Period (Days)</label>
+            <input type="number" id="briefRetention" class="form-control" value="30" readonly>
+            <small style="color: hsl(var(--text-muted)); font-size: 0.8rem; margin-top: 0.25rem; display: block;">
+              20% penalty clawback if post is deleted within 30 days.
+            </small>
+          </div>
+          
+          <button type="submit" class="btn-primary" id="btnCreateDeal">
+            <span>Create Deal & Lock Escrow</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Brand Campaign Deals Table -->
+      <div class="glass deal-card" id="brandTablePanel">
+        <h2 class="panel-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+          </svg>
+          Active Brand Escrows
+        </h2>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Influencer</th>
+                <th>Budget</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="brandDealsTableBody">
+              <!-- Dynamically populated -->
+              <tr>
+                <td colspan="5" style="text-align: center; color: hsl(var(--text-muted));">No active deals found. Switch to Brand tab to create.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Influencer Dashboard Panel (Visible when tab is 'influencer') -->
+      <div class="glass deal-card" id="influencerDealsPanel" style="display: none; grid-column: span 2;">
+        <h2 class="panel-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          Your Received Opportunities
+        </h2>
+        <div class="deal-cards-grid" id="influencerDealsList">
+          <!-- Dynamically populated cards -->
+          <div style="text-align: center; padding: 2rem; color: hsl(var(--text-muted));">
+            No active campaign invitations received for this wallet.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Script SDK & Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
